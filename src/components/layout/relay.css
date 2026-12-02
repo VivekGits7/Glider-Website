@@ -1,0 +1,21 @@
+/* Chapter relay: Archivo at full width, heavy capitals; drawn at the big size and scaled for the list, dock and history */
+.relay-word {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink3);
+}
+.relay-word [data-letter] {
+  will-change: transform;
+  pointer-events: auto;
+  cursor: pointer;
+}
+/* Any name brightens under the pointer */
+.relay-word:hover {
+  color: var(--ink) !important;
+}

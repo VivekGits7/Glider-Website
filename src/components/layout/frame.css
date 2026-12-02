@@ -1,0 +1,77 @@
+/* Frame lines sit 40px outside the .wrap content edge, leaving a lane before the content */
+.frame {
+  --edge: max(32px, calc((100% - 1384px) / 2 + 32px));
+  /* Tied to the text colour so it reads the same in both themes */
+  --frame-grid: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+/* Grid gutters, strongest at the column and fading toward the window edge */
+.frame-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--edge);
+  background-image: linear-gradient(var(--frame-grid) 1px, transparent 1px), linear-gradient(90deg, var(--frame-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.frame-gutter-l {
+  left: 0;
+  background-position: right top;
+  mask-image: linear-gradient(to left, #000 20%, transparent);
+}
+.frame-gutter-r {
+  right: 0;
+  background-position: left top;
+  mask-image: linear-gradient(to right, #000 20%, transparent);
+}
+
+/* Column edges with ruler ticks on the outside */
+.frame-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule2);
+}
+.frame-line-l {
+  left: var(--edge);
+}
+.frame-line-r {
+  right: var(--edge);
+}
+.frame-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(to bottom, var(--rule2) 0 1px, transparent 1px 16px);
+}
+.frame-line-l::before {
+  right: 1px;
+}
+.frame-line-r::before {
+  left: 1px;
+}
+
+/* Page break band */
+.frame-band {
+  position: relative;
+  height: 12px;
+  border-block: 1px solid var(--rule2);
+  background: repeating-linear-gradient(-45deg, var(--rule) 0 1px, transparent 1px 7px);
+}
+.frame-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  border: 1px solid var(--ink3);
+  background: var(--bg);
+}
+.frame-node-l {
+  left: calc(var(--edge) - 3px);
+}
+.frame-node-r {
+  right: calc(var(--edge) - 3px);
+}

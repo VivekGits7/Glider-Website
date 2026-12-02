@@ -1,0 +1,351 @@
+/* Overlay tokens, mapped from the app */
+.mo {
+  --mo-h: 28px;
+  --mo-btn: 22px;
+  --mo-surface: var(--pill);
+  --mo-raised: var(--raised);
+  --mo-text: var(--ink);
+  --mo-ink2: var(--ink2);
+  --mo-ink3: var(--ink3);
+  --mo-line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --mo-pink: var(--vf);
+  --mo-pink-ink: var(--v);
+  --mo-on-pink: #fff;
+  --mo-moss: var(--m);
+  --mo-wash: color-mix(in srgb, var(--ink) 7%, transparent);
+  --mo-del: var(--c);
+  --mo-del-bg: color-mix(in srgb, var(--c) 12%, transparent);
+  --mo-add-bg: color-mix(in srgb, var(--m) 20%, transparent);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-stretch: 100%;
+  line-height: normal;
+  color: var(--mo-text);
+}
+.mo,
+.mo * {
+  box-sizing: border-box;
+}
+
+/* Pill */
+.mo-pill {
+  height: var(--mo-h);
+  border-radius: calc(var(--mo-h) / 2);
+  background: var(--mo-surface);
+  border: 1px solid var(--mo-line);
+  box-shadow: var(--float);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  font-size: 12px;
+  white-space: nowrap;
+  flex: none;
+}
+.mo-pill.endbtn {
+  padding: 0 2px 0 7px;
+}
+.mo-strong {
+  font-weight: 600;
+}
+.mo-link {
+  font-weight: 600;
+  color: var(--mo-pink-ink);
+}
+
+/* Waveform and dots */
+.mo-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+.mo-wave i {
+  display: block;
+  width: 2px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--mo-text);
+  transition: height 80ms linear;
+}
+.mo-wave.dots i {
+  opacity: 0.25;
+  animation: mo-sweep 1.4s linear infinite;
+}
+@keyframes mo-sweep {
+  0%, 30%, 100% { opacity: 0.25; }
+  12% { opacity: 1; }
+}
+
+/* Eight tick spinner */
+.mo-spin {
+  flex: none;
+  color: var(--mo-pink-ink);
+  animation: mo-spin 0.8s steps(8) infinite;
+}
+@keyframes mo-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Working label shimmer */
+.mo-shimmer {
+  background: linear-gradient(90deg, var(--mo-ink3) 0%, var(--mo-ink3) 38%, var(--mo-text) 50%, var(--mo-ink3) 62%, var(--mo-ink3) 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 500;
+  animation: mo-shine 1.8s linear infinite;
+}
+@keyframes mo-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -60% 0; }
+}
+.mo-hbtn {
+  width: var(--mo-btn);
+  height: var(--mo-btn);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--mo-raised);
+  color: var(--mo-text);
+}
+
+/* Read Aloud player */
+.mo-player {
+  height: var(--mo-h);
+  border-radius: calc(var(--mo-h) / 2);
+  background: var(--mo-surface);
+  border: 1px solid var(--mo-line);
+  box-shadow: var(--float);
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 2px;
+  flex: none;
+}
+.mo-ibtn {
+  width: var(--mo-btn);
+  height: var(--mo-btn);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mo-text);
+}
+.mo-play {
+  width: var(--mo-btn);
+  height: var(--mo-btn);
+  border-radius: 50%;
+  background: var(--mo-pink);
+  color: var(--mo-on-pink);
+  display: grid;
+  place-items: center;
+  margin: 0 1px;
+}
+.mo-segs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  height: var(--mo-btn);
+}
+.mo-seg {
+  position: relative;
+  width: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--mo-raised);
+  overflow: hidden;
+}
+.mo-seg.done {
+  background: var(--mo-ink3);
+}
+.mo-seg::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--f, 0) * 100%);
+  background: var(--mo-pink);
+}
+.mo-speed {
+  display: inline-flex;
+  align-items: center;
+  height: var(--mo-btn);
+  border-radius: calc(var(--mo-btn) / 2);
+  background: var(--mo-wash);
+  padding: 0 1px;
+  margin-left: 1px;
+}
+.mo-sbtn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mo-ink2);
+}
+.mo-sval {
+  min-width: 30px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+.mo-sval.changed {
+  color: var(--mo-pink-ink);
+}
+
+/* Cards */
+.mo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.mo-card {
+  width: 340px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--mo-line);
+  box-shadow: var(--float);
+  padding: 8px 8px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: none;
+}
+.mo-card.mo-live {
+  width: auto;
+  max-width: 360px;
+  padding: 7px 12px;
+  background: var(--mo-surface);
+}
+.mo-livetext {
+  font-size: 13px;
+  line-height: 1.4;
+  max-height: 58px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.mo-livetext p {
+  margin: 0;
+}
+.mo-tentative {
+  color: var(--mo-ink2);
+}
+.mo-fadein {
+  display: block;
+  animation: mo-fadein 180ms ease-out;
+}
+@keyframes mo-fadein {
+  from { opacity: 0; transform: translateY(2px); }
+}
+
+/* Changes card */
+.mo-changes {
+  width: 380px;
+  padding: 10px 8px 6px 14px;
+  gap: 8px;
+}
+.mo-chtop,
+.mo-chfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mo-chtitle {
+  font-size: 12px;
+  font-weight: 600;
+}
+.mo-chright {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mo-undo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--mo-ink3);
+}
+.mo kbd {
+  font: 600 10px ui-monospace, "SF Mono", Menlo, monospace;
+  padding: 0 4px;
+  border-radius: 5px;
+  border: 1px solid var(--mo-line);
+  color: var(--mo-ink2);
+  background: var(--mo-wash);
+}
+.mo-close {
+  position: relative;
+  width: var(--mo-btn);
+  height: var(--mo-btn);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mo-ink2);
+}
+.mo-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.mo-ring circle {
+  fill: none;
+  stroke: var(--mo-ink3);
+  stroke-width: 1.5;
+  stroke-dasharray: 88;
+  animation: mo-count 8s linear forwards;
+}
+@keyframes mo-count {
+  to { stroke-dashoffset: 88; }
+}
+.mo-diff {
+  margin: 0 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mo-diff del {
+  color: var(--mo-del);
+  background: var(--mo-del-bg);
+  text-decoration: line-through;
+  border-radius: 3px;
+  padding: 1px 2px;
+}
+.mo-diff ins {
+  text-decoration: none;
+  background: var(--mo-add-bg);
+  border-radius: 3px;
+  padding: 1px 2px;
+}
+.mo-chfoot {
+  border-top: 1px solid var(--mo-line);
+  padding-top: 6px;
+}
+.mo-acts {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.mo-abtn {
+  width: var(--mo-btn);
+  height: var(--mo-btn);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mo-ink2);
+}
+.mo-meta {
+  font-size: 11px;
+  color: var(--mo-ink3);
+}
+
+/* Dim when idle */
+.mo-idle {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
